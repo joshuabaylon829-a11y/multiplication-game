@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiplication Quest</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
+    }
+
+    .container {
+      margin-top: 80px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 80px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #ffcc00;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    .message {
+      font-size: 22px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎮 Multiplication Quest</h1>
+    <h2 id="question"></h2>
+
+    <input type="number" id="answer" placeholder="Answer">
+    <br>
+    <button onclick="checkAnswer()">Submit</button>
+
+    <div class="message" id="message"></div>
+    <div class="score">Score: <span id="score">0</span></div>
+  </div>
+
+<script>
+  let num1, num2;
+  let score = 0;
+
+  function generateQuestion() {
+    num1 = Math.floor(Math.random() * 9) + 1;
+    num2 = Math.floor(Math.random() * 9) + 1;
+    document.getElementById("question").innerText = num1 + " × " + num2;
+  }
+
+  function checkAnswer() {
+    let userAnswer = document.getElementById("answer").value;
+    let correctAnswer = num1 * num2;
+
+    if (userAnswer == correctAnswer) {
+      score++;
+      document.getElementById("message").innerText = "✅ Correct! Great job!";
+      document.getElementById("score").innerText = score;
+    } else {
+      document.getElementById("message").innerText = "❌ Try again!";
+    }
+
+    document.getElementById("answer").value = "";
+    generateQuestion();
+  }
+
+  generateQuestion();
+</script>
+
+</body>
+</html>multiplication-game.html
